@@ -1,0 +1,289 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Outfit:wght@500;700;800&display=swap');
+
+:root {
+    /* Premium Bento Palette */
+    --primary-color: #0071e3; /* Apple Blue */
+    --secondary-color: #34c759; /* Green */
+    --accent-color: #ff9f0a; /* Orange */
+    --bg-color: #f5f5f7; /* Apple Gray */
+    --surface-color: #ffffff;
+    --text-color: #1d1d1f;
+    --text-light: #86868b;
+    
+    --eva-color: #34c759;
+    --starlux-color: #5e5ce6;
+    --shared-color: #ff2d55;
+    
+    /* Bento UI Variables */
+    --bento-radius: 24px;
+    --bento-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+    --bento-border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .number-font {
+    font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+}
+
+/* App Container */
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 40px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    padding: 60px 20px 40px;
+    text-align: center;
+    background: var(--surface-color);
+    border-bottom-left-radius: 32px;
+    border-bottom-right-radius: 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    margin-bottom: 20px;
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    color: var(--text-color);
+    background: linear-gradient(135deg, #0071e3, #5e5ce6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+.countdown-container {
+    background: var(--bg-color);
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-weight: 600;
+    display: inline-block;
+    color: var(--text-color);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Tabs */
+.tabs {
+    display: flex;
+    background: transparent;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 10px 15px;
+    gap: 8px;
+    overflow-x: auto;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.tab-btn {
+    flex: 0 0 auto;
+    padding: 12px 20px;
+    border: none;
+    background: var(--surface-color);
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tab-btn i { margin-right: 6px; }
+.tab-btn.active {
+    background: var(--text-color);
+    color: var(--surface-color);
+    transform: scale(1.05);
+}
+
+/* Staggered Animations */
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.animate-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+.content-area { padding: 10px 20px; }
+
+/* Bento Grid System */
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.bento-card {
+    background: var(--surface-color);
+    border-radius: var(--bento-radius);
+    padding: 24px;
+    box-shadow: var(--bento-shadow);
+    border: var(--bento-border);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+    position: relative;
+}
+.bento-card:active { transform: scale(0.98); }
+
+.bento-card h3 {
+    margin-bottom: 16px;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Specific Bento Cards */
+.bento-weather {
+    background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    color: #006064;
+    border: none;
+}
+.bento-weather h3 { color: #00838f; }
+
+.group-info { display: flex; flex-direction: column; gap: 12px; }
+.group-item {
+    padding: 16px;
+    border-radius: 16px;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.group-item.eva { background: rgba(52, 199, 89, 0.1); }
+.group-item.starlux { background: rgba(94, 92, 230, 0.1); }
+.group-item h4 { font-size: 1.05rem; }
+.group-item.eva h4 { color: var(--eva-color); }
+.group-item.starlux h4 { color: var(--starlux-color); }
+
+/* Flight Cards Redesign */
+.flight-block { margin-bottom: 20px; }
+.flight-block:last-child { margin-bottom: 0; }
+.flight-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--bg-color);
+}
+.flight-badge {
+    padding: 6px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; color: white;
+}
+.flight-badge.eva { background: var(--eva-color); }
+.flight-badge.starlux { background: var(--starlux-color); }
+
+.flight-route { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.airport { text-align: center; }
+.airport h2 { font-size: 1.8rem; color: var(--text-color); line-height: 1.2; }
+.airport p { font-size: 0.85rem; font-weight: 600; color: var(--text-light); }
+
+.flight-path { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 15px; position: relative; }
+.flight-path .duration { font-size: 0.75rem; color: var(--text-light); font-weight: 600; margin-bottom: 4px; }
+.flight-path .line { width: 100%; height: 2px; background: #e5e5ea; position: relative; }
+.flight-path i { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--primary-color); background: var(--surface-color); padding: 0 5px; }
+
+.flight-details-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    background: var(--bg-color); padding: 12px; border-radius: 12px;
+}
+.detail-item { display: flex; flex-direction: column; }
+.detail-item span { font-size: 0.75rem; color: var(--text-light); font-weight: 600; text-transform: uppercase; }
+.detail-item strong { font-size: 1.05rem; color: var(--text-color); }
+
+/* Rental & Hotel Cards */
+.bento-tag {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+    border-radius: 12px; font-size: 0.85rem; font-weight: 700; margin-bottom: 16px;
+}
+.tag-rental { background: rgba(255, 159, 10, 0.15); color: #d07b00; }
+.tag-hotel { background: rgba(0, 113, 227, 0.15); color: var(--primary-color); }
+
+.bento-title { font-size: 1.2rem; margin-bottom: 8px; font-weight: 700; }
+.bento-desc { font-size: 0.95rem; color: var(--text-light); line-height: 1.5; margin-bottom: 16px; }
+
+.btn-action {
+    background: var(--text-color); color: var(--surface-color);
+    border: none; padding: 10px 16px; border-radius: 12px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-action:hover { background: #000; transform: scale(1.03); }
+.btn-action:active { transform: scale(0.97); }
+
+.res-important {
+    color: #d93025; font-weight: 600; font-size: 0.9rem; margin-top: 16px;
+    background: #fce8e6; padding: 12px 16px; border-radius: 12px; display: flex; align-items: flex-start; gap: 10px;
+    line-height: 1.5;
+}
+
+.code-box {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--bg-color); padding: 12px 16px; border-radius: 12px; margin: 12px 0;
+}
+.code-text { font-family: 'Outfit'; font-weight: 800; font-size: 1.3rem; letter-spacing: 2px; color: var(--text-color); }
+
+/* Timeline Bento Style */
+.timeline { position: relative; margin-top: 10px; }
+.timeline::before {
+    content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: #e5e5ea;
+}
+
+.timeline-item { position: relative; margin-bottom: 24px; padding-left: 64px; }
+.timeline-dot {
+    position: absolute; left: 16px; top: 0; width: 18px; height: 18px; border-radius: 50%;
+    background: var(--surface-color); border: 4px solid var(--primary-color); z-index: 1;
+    box-shadow: 0 0 0 6px var(--bg-color);
+}
+.timeline-dot.eva { border-color: var(--eva-color); }
+.timeline-dot.starlux { border-color: var(--starlux-color); }
+.timeline-dot.shared { border-color: var(--shared-color); }
+
+.timeline-content {
+    background: var(--surface-color); padding: 20px; border-radius: 20px;
+    box-shadow: var(--bento-shadow); border: var(--bento-border);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.timeline-content:active { transform: scale(0.98); }
+
+.timeline-time { font-family: 'Outfit'; font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
+.timeline-time.shared { color: var(--shared-color); }
+.timeline-time.eva { color: var(--eva-color); }
+.timeline-time.starlux { color: var(--starlux-color); }
+
+.timeline-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: var(--text-color); }
+.timeline-desc { font-size: 0.95rem; color: var(--text-light); line-height: 1.6; }
+
+.timeline-map-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--bg-color); color: var(--primary-color);
+    padding: 8px 14px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+    margin-top: 12px; text-decoration: none; transition: all 0.2s ease;
+}
+.timeline-map-btn:active { transform: scale(0.95); }
+
+/* Helpers */
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.mt-1 { margin-top: 8px; }
+.mb-1 { margin-bottom: 8px; }
+.mb-2 { margin-bottom: 16px; }

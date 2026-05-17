@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>沖繩之旅 2026 | 完美夏日行程</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #fff8f0;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-main: #5d4037;
+            --text-muted: #a1887f;
+            
+            /* Group Colors - Pastel */
+            --eva-main: #81c784; /* Pastel Green */
+            --eva-light: #e8f5e9;
+            --starlux-main: #ffb74d; /* Pastel Orange */
+            --starlux-light: #fff3e0;
+            --shared-main: #64b5f6; /* Pastel Blue */
+            --shared-light: #e3f2fd;
+        }
+
+        body {
+            font-family: 'M PLUS Rounded 1c', 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-body);
+            background-image: url('images/cute_bg.png');
+            background-repeat: repeat;
+            background-size: 150px;
+            background-attachment: fixed;
+            color: var(--text-main);
+            -webkit-tap-highlight-color: transparent;
+            overscroll-behavior-y: none;
+        }
+
+        .font-en {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Warm Color Overrides for Tailwind Slate */
+        .text-slate-800 { color: #5d4037 !important; }
+        .text-slate-700 { color: #6d4c41 !important; }
+        .text-slate-600 { color: #8d6e63 !important; }
+        .text-slate-500 { color: #a1887f !important; }
+        .text-slate-400 { color: #bcaaa4 !important; }
+        .text-slate-300 { color: #d7ccc8 !important; }
+        .bg-slate-800 { background-color: #5d4037 !important; }
+        .bg-slate-700 { background-color: #6d4c41 !important; }
+        .bg-slate-100 { background-color: #fff0e5 !important; }
+        .bg-slate-50 { background-color: #fff8f0 !important; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes waveFloat {
+            0% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-5px) translateX(-10px); }
+            100% { transform: translateY(0) translateX(0); }
+        }
+
+        .animate-up {
+            animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .wave-anim-1 { animation: waveFloat 8s ease-in-out infinite; }
+        .wave-anim-2 { animation: waveFloat 10s ease-in-out infinite reverse; }
+
+        .app-container {
+            max-width: 100%;
+            margin: 0 auto;
+            min-height: 100vh;
+            background-color: transparent;
+            box-shadow: none;
+            padding-bottom: 80px;
+        }
+        
+        @media (min-width: 640px) {
+            .app-container { max-width: 500px; }
+        }
+
+        .hero {
+            position: relative;
+            height: 38vh;
+            min-height: 280px;
+            border-bottom-left-radius: 3rem;
+            border-bottom-right-radius: 3rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem 1.5rem;
+            color: white;
+            box-shadow: 0 10px 25px -5px rgba(255, 182, 193, 0.5);
+            background: linear-gradient(135deg, #ffb6c1 0%, #87cefa 100%);
+        }
+
+        .hero-bg-shapes {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.2) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 1.5rem;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-tabs {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 2px dashed #ffb6c1;
+            padding: 0.75rem 0.5rem;
+            margin: 0 -0.5rem;
+        }
+
+        .tab-btn {
+            padding: 0.4rem 0.6rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: #fff0f5;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background-color: #ffb6c1;
+            color: #5d4037;
+            box-shadow: 0 4px 0px rgba(255, 182, 193, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .bento-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 8px 0px rgba(161, 136, 127, 0.15);
+            margin-bottom: 1.5rem;
+            border: 2px solid #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-watermark {
+            position: absolute;
+            right: -10%;
+            bottom: -10%;
+            width: 120px;
+            height: 120px;
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .flight-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 1.5rem 0;
+        }
+
+        .flight-path {
+            flex-grow: 1;
+            position: relative;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, #cbd5e1 0, #cbd5e1 4px, transparent 4px, transparent 8px);
+            margin: 0 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flight-path i {
+            color: var(--text-main);
+            background: var(--card-bg);
+            padding: 0 8px;
+            font-size: 1.2rem;
+        }
+
+        .timeline-container {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 1rem;
+            bottom: 2rem;
+            left: 0.6rem;
+            width: 2px;
+            background-color: #e2e8f0;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -2rem;
+            top: 0.2rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            border: 3px solid var(--bg-body);
+            background-color: var(--shared-main);
+            box-shadow: 0 0 0 1px #cbd5e1;
+            z-index: 2;
+        }
+
+        .theme-eva .flight-badge { background: var(--eva-main); color: white; }
+        .theme-eva .timeline-dot { background: var(--eva-main); }
+        .theme-eva .time-tag { background: var(--eva-light); color: var(--eva-main); }
+        
+        .theme-starlux .flight-badge { background: var(--starlux-main); color: white; }
+        .theme-starlux .timeline-dot { background: var(--starlux-main); }
+        .theme-starlux .time-tag { background: var(--starlux-light); color: var(--starlux-main); }
+        
+        .theme-shared .flight-badge { background: var(--shared-main); color: white; }
+        .theme-shared .timeline-dot { background: var(--shared-main); }
+        .theme-shared .time-tag { background: var(--shared-light); color: var(--shared-main); }
+
+        .time-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            font-family: 'Outfit', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0.875rem;
+            border-radius: 1rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        
+        .action-btn-primary { background-color: var(--text-main); color: white; }
+        .action-btn-primary:active { transform: scale(0.98); background-color: #334155; }
+        .action-btn-outline { background-color: transparent; border: 2px solid #e2e8f0; color: var(--text-main); }
+        .action-btn-outline:active { background-color: #f8fafc; }
+
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; }
+
+        .tag-food { @apply inline-block bg-orange-100 text-orange-600 px-2 py-0.5 rounded text-[10px] font-bold mb-1 mr-1; }
+        .tag-photo { @apply inline-block bg-pink-100 text-pink-600 px-2 py-0.5 rounded text-[10px] font-bold mb-1 mr-1; }
+        .tag-tip { @apply inline-block bg-blue-100 text-blue-600 px-2 py-0.5 rounded text-[10px] font-bold mb-1 mr-1; }
+        .tag-rain { @apply inline-block bg-slate-200 text-slate-600 px-2 py-0.5 rounded text-[10px] font-bold mb-1 mr-1; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Hero Section with Custom SVG Art -->
+        <header class="hero">
+            <div class="hero-bg-shapes">
+                <!-- Glowing Sun -->
+                <div class="absolute top-[15%] left-[65%] w-28 h-28 bg-gradient-to-tr from-amber-400 to-yellow-200 rounded-full blur-[2px] opacity-90 shadow-[0_0_50px_rgba(251,191,36,0.8)]"></div>
+                <!-- Distant Clouds -->
+                <svg class="absolute top-[25%] left-[10%] w-32 text-white/40" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 17.5C4.01472 17.5 2 15.4853 2 13C2 10.7565 3.64577 8.89501 5.80164 8.55835C6.3986 6.01257 8.65757 4 11.3333 4C14.0732 4 16.3768 6.11589 16.899 8.86877C18.6653 9.17188 20 10.741 20 12.6667C20 14.8758 18.2091 16.6667 16 16.6667H6.5ZM6.5 15.5H16C17.5649 15.5 18.8333 14.2315 18.8333 12.6667C18.8333 11.1018 17.5649 9.83333 16 9.83333C15.6778 9.83333 15.3683 9.88701 15.0805 9.98667C14.7171 7.4988 12.5855 5.5 10 5.5C7.41452 5.5 5.28286 7.4988 4.91948 9.98667C4.63172 9.88701 4.32219 9.83333 4 9.83333C2.43513 9.83333 1.16667 11.1018 1.16667 12.6667C1.16667 14.2315 2.43513 15.5 4 15.5H6.5Z"/></svg>
+                
+                <!-- Ocean Waves -->
+                <svg class="absolute bottom-0 left-0 w-[200%] h-auto text-sky-400/60 wave-anim-1" style="transform-origin: bottom;" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="currentColor" d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,197.3C960,213,1056,203,1152,186.7C1248,171,1344,149,1392,138.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+                <svg class="absolute -bottom-2 left-[-20%] w-[200%] h-auto text-blue-600/80 wave-anim-2" style="transform-origin: bottom;" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="currentColor" d="M0,256L48,229.3C96,203,192,149,288,144C384,139,480,181,576,208C672,235,768,245,864,224C960,203,1056,149,1152,133.3C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
+            </div>
+            
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold tracking-widest mb-3 uppercase">
+                    Summer Vacation
+                </div>
+                <h1 class="font-en text-5xl font-black tracking-tight mb-1 drop-shadow-lg">OKINAWA</h1>
+                <p class="font-en text-lg font-semibold opacity-90 mb-5 flex items-center gap-2 drop-shadow-md">
+                    <i class="fa-regular fa-calendar-days"></i> 2026.06.10 - 06.13
+                </p>
+                
+                <div class="glass-panel p-4 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-white/70 uppercase tracking-wider mb-1">Time to Departure</p>
+                        <div id="countdown" class="font-en text-xl font-bold flex items-baseline gap-1">
+                            計算中...
+                        </div>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                        <i class="fa-solid fa-plane-departure text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="px-4">
+            <nav class="nav-tabs flex justify-between gap-0.5 overflow-x-auto no-scrollbar">
+                <button class="tab-btn active shrink-0" data-tab="overview">
+                    <i class="fa-solid fa-compass mr-1"></i> 總覽
+                </button>
+                <button class="tab-btn shrink-0" data-tab="driving"><i class="fa-solid fa-car mr-1"></i> 自駕</button>
+                <button class="tab-btn shrink-0" data-tab="packing">🎒 行李</button>
+                <button class="tab-btn shrink-0" data-tab="day1">Day 1</button>
+                <button class="tab-btn shrink-0" data-tab="day2">Day 2</button>
+                <button class="tab-btn shrink-0" data-tab="day3">Day 3</button>
+                <button class="tab-btn shrink-0" data-tab="day4">Day 4</button>
+            </nav>
+
+            <!-- TAB: Overview -->
+            <section id="overview" class="tab-pane active pt-2">
+                
+                
+
+                <!-- Group Info Bento -->
+                <div class="bento-card animate-up" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-users text-slate-600"></i></div>
+                        <h3 class="font-bold text-lg">分組資訊 (8人)</h3>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl mr-3 font-en">A</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">Stan 組 <span class="text-xs font-normal text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-md ml-1">長榮早班</span></h4>
+                                <p class="text-xs text-slate-500 mt-0.5">負責南部/美國村探險，提前抵達探路</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mr-3 font-en">B</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800">David 組 <span class="text-xs font-normal text-amber-600 bg-amber-100 px-2 py-0.5 rounded-md ml-1">星宇午班</span></h4>
+                                <p class="text-xs text-slate-500 mt-0.5">抵達後直達恩納村飯店與 A 車會合</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="travel-tips-container"></div>
+                <div id="flights-container"></div>
+                <div id="accommodations-container"></div>
+            </section>
+
+            <!-- TAB: Driving -->
+            <section id="driving" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-2 animate-up p-4 bg-white rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Driving Guide</h2>
+                        <p class="text-sm font-bold text-slate-500">詳細交通與租車資訊</p>
+                    </div>
+                    <!-- Driving SVG Illustration (Car) -->
+                    <div class="w-16 h-16 relative z-10">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#F8FAFC"/>
+                            <path d="M25 60L35 40H65L75 60V75H25V60Z" fill="#334155"/>
+                            <path d="M30 65C30 67.7614 27.7614 70 25 70C22.2386 70 20 67.7614 20 65C20 62.2386 22.2386 60 25 60C27.7614 60 30 62.2386 30 65Z" fill="#0F172A"/>
+                            <path d="M80 65C80 67.7614 77.7614 70 75 70C72.2386 70 70 67.7614 70 65C70 62.2386 72.2386 60 75 60C77.7614 60 80 62.2386 80 65Z" fill="#0F172A"/>
+                            <path d="M30 55H70V60H30V55Z" fill="#94A3B8"/>
+                            <path d="M37 42H63L68 53H32L37 42Z" fill="#64748B"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="car-rental-container"></div>
+            </section>
+
+            <!-- TAB: Packing -->
+            <section id="packing" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-6 animate-up p-4 bg-white/70 backdrop-blur-md rounded-2xl border border-white/50 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Luggage</h2>
+                        <p class="text-sm font-bold text-slate-500">行前打包檢查表</p>
+                    </div>
+                    <div class="w-16 h-16 relative z-10 flex items-center justify-center text-5xl">
+                        🎒
+                    </div>
+                </div>
+
+                <!-- 證件與金融 -->
+                <div class="bento-card animate-up bg-gradient-to-br from-emerald-50 to-teal-50 border-none">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-emerald-200 text-emerald-700 flex items-center justify-center">
+                            <i class="fa-solid fa-id-card text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">🪪 證件與金融</h3>
+                    </div>
+                    <ul class="text-slate-700 space-y-3 font-bold text-[15px]">
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> 護照正本 (確認效期至少6個月)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> 台灣駕照正本 (自駕必備)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> 駕照日文譯本 (自駕必備)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> Visit Japan Web (QR Code截圖)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> 日幣現金 (建議備妥部分零錢)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-emerald-500 rounded border-gray-300"> 信用卡 (推薦 JCB/Visa)</li>
+                    </ul>
+                </div>
+
+                <!-- 衣物與防曬 -->
+                <div class="bento-card animate-up bg-gradient-to-br from-blue-50 to-cyan-50 border-none" style="animation-delay: 0.1s">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-blue-200 text-blue-700 flex items-center justify-center">
+                            <i class="fa-solid fa-shirt text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">👕 衣物與防曬</h3>
+                    </div>
+                    <ul class="text-slate-700 space-y-3 font-bold text-[15px]">
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-blue-500 rounded border-gray-300"> 夏季短袖衣物、好走的鞋</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-blue-500 rounded border-gray-300"> 輕薄防風防曬外套</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-blue-500 rounded border-gray-300"> 泳衣、泳帽、防滑拖鞋</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-blue-500 rounded border-gray-300"> 墨鏡、遮陽帽</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-blue-500 rounded border-gray-300"> 高係數海洋友善防曬乳</li>
+                    </ul>
+                </div>
+
+                <!-- 電子產品 -->
+                <div class="bento-card animate-up bg-gradient-to-br from-amber-50 to-yellow-50 border-none" style="animation-delay: 0.2s">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-amber-200 text-amber-700 flex items-center justify-center">
+                            <i class="fa-solid fa-bolt text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">🔌 電子與隨身物品</h3>
+                    </div>
+                    <ul class="text-slate-700 space-y-3 font-bold text-[15px] mb-4">
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-amber-500 rounded border-gray-300"> 手機與充電線</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-amber-500 rounded border-gray-300"> 行動電源 <span class="text-sm font-black text-rose-500">(不可託運，須隨身)</span></li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-amber-500 rounded border-gray-300"> 相機與備用電池</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-amber-500 rounded border-gray-300"> 個人常備藥品 (暈車藥、腸胃藥等)</li>
+                        <li class="flex items-center gap-3"><input type="checkbox" class="w-5 h-5 accent-amber-500 rounded border-gray-300"> 輕便雨傘 / 雨衣</li>
+                    </ul>
+                    <div class="p-3 bg-amber-100/60 rounded-xl text-sm font-bold text-amber-800 border border-amber-200">
+                        💡 日本電壓為 100V (雙平腳插座)，與台灣插頭通用，多數不需轉接頭。
+                    </div>
+                </div>
+
+                <!-- 海關注意 -->
+                <div class="bento-card animate-up bg-gradient-to-br from-rose-50 to-pink-50 border-none" style="animation-delay: 0.3s">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-full bg-rose-200 text-rose-700 flex items-center justify-center">
+                            <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-slate-800">⚠️ 海關與託運提醒</h3>
+                    </div>
+                    <div class="text-[15px] text-rose-900 space-y-3 font-bold">
+                        <p class="flex items-start gap-2"><i class="fa-solid fa-ban text-rose-600 mt-1"></i> <span>嚴禁攜帶肉類製品 (包含泡麵裡的肉塊、肉乾等)。</span></p>
+                        <p class="flex items-start gap-2"><i class="fa-solid fa-ban text-rose-600 mt-1"></i> <span>嚴禁攜帶新鮮水果與動植物產品入境日本。</span></p>
+                        <p class="flex items-start gap-2"><i class="fa-solid fa-circle-info text-blue-600 mt-1"></i> <span>液體、噴霧類化妝品若超過 100ml，必須放在大行李箱中託運，不可隨身帶上飛機。</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: Day 1 -->
+            <section id="day1" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-6 animate-up p-4 bg-white rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Day 1</h2>
+                        <p class="text-sm font-bold text-slate-500">2026/06/10 (週三) · 抵達與會合</p>
+                    </div>
+                    <!-- Day 1 SVG Illustration (Plane/Arrival) -->
+                    <div class="w-16 h-16 relative z-10">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#E0F2FE"/>
+                            <path d="M70 45C70 42.2386 67.7614 40 65 40H35C32.2386 40 30 42.2386 30 45C30 47.7614 32.2386 50 35 50H65C67.7614 50 70 47.7614 70 45Z" fill="#bae6fd"/>
+                            <path d="M25 65C25 62.2386 27.2386 60 30 60H75C77.7614 60 80 62.2386 80 65C80 67.7614 77.7614 70 75 70H30C27.2386 70 25 67.7614 25 65Z" fill="#bae6fd"/>
+                            <path d="M85.3402 38.6479L70.1601 44.593L53.7999 26.6579C52.7099 25.4626 50.8123 25.4746 49.7364 26.683L45.4727 31.4721L58.5529 49.1416L39.7344 56.5126L28.188 48.0645C27.284 47.403 25.9922 47.5367 25.2443 48.3768L22.2514 51.7388C21.464 52.6234 21.6841 54.0205 22.7029 54.6044L34.1818 61.1824L29.6206 66.3056C28.2536 67.8413 28.7909 70.3015 30.6865 71.1874L35.2504 73.3204C37.043 74.1581 39.186 73.619 40.3804 72.0305L48.2435 61.5768L78.6015 49.6846C81.8741 48.4026 83.5658 44.6322 82.3813 41.2588L81.7619 39.4952C81.1849 37.8522 79.1678 37.1643 77.6749 38.1065L85.3402 38.6479Z" fill="#3B82F6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="itinerary-day1" class="timeline-container"></div>
+            </section>
+
+            <!-- TAB: Day 2 -->
+            <section id="day2" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-6 animate-up p-4 bg-white rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Day 2</h2>
+                        <p class="text-sm font-bold text-slate-500">2026/06/11 (週四) · 恩納度假日</p>
+                    </div>
+                    <!-- Day 2 SVG Illustration (Beach/Sun) -->
+                    <div class="w-16 h-16 relative z-10">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#CCFBF1"/>
+                            <circle cx="70" cy="30" r="14" fill="#FBBF24"/>
+                            <path d="M20 70C20 70 30 60 50 60C70 60 80 70 80 70V80H20V70Z" fill="#14B8A6"/>
+                            <path d="M40 45L45 70" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M25 45C25 45 35 30 55 30C55 30 65 40 60 50C55 60 30 60 25 45Z" fill="#0D9488"/>
+                            <path d="M35 35L45 45" stroke="#CCFBF1" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="itinerary-day2" class="timeline-container"></div>
+            </section>
+
+            <!-- TAB: Day 3 -->
+            <section id="day3" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-6 animate-up p-4 bg-white rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Day 3</h2>
+                        <p class="text-sm font-bold text-slate-500">2026/06/12 (週五) · 探索北部</p>
+                    </div>
+                    <!-- Day 3 SVG Illustration (Whale Shark) -->
+                    <div class="w-16 h-16 relative z-10">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#E0E7FF"/>
+                            <path d="M85 50C85 50 75 35 50 35C25 35 15 50 15 50C15 50 25 65 50 65C75 65 85 50 85 50Z" fill="#4F46E5"/>
+                            <path d="M15 50L5 40L10 50L5 60L15 50Z" fill="#4338CA"/>
+                            <path d="M45 35L55 20L60 35H45Z" fill="#4338CA"/>
+                            <path d="M50 65L40 75L55 65H50Z" fill="#4338CA"/>
+                            <circle cx="70" cy="45" r="2" fill="#FFFFFF"/>
+                            <!-- Shark spots -->
+                            <circle cx="40" cy="45" r="1.5" fill="#C7D2FE"/><circle cx="50" cy="42" r="1.5" fill="#C7D2FE"/>
+                            <circle cx="60" cy="46" r="1.5" fill="#C7D2FE"/><circle cx="30" cy="48" r="1.5" fill="#C7D2FE"/>
+                            <circle cx="45" cy="55" r="1.5" fill="#C7D2FE"/><circle cx="55" cy="52" r="1.5" fill="#C7D2FE"/>
+                            <circle cx="35" cy="53" r="1.5" fill="#C7D2FE"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="itinerary-day3" class="timeline-container"></div>
+            </section>
+
+            <!-- TAB: Day 4 -->
+            <section id="day4" class="tab-pane pt-2">
+                <div class="flex items-center justify-between mb-6 animate-up p-4 bg-white rounded-2xl border border-slate-100 shadow-sm relative overflow-hidden">
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-black font-en text-slate-800">Day 4</h2>
+                        <p class="text-sm font-bold text-slate-500">2026/06/13 (週六) · 滿載而歸</p>
+                    </div>
+                    <!-- Day 4 SVG Illustration (Shopping Bags) -->
+                    <div class="w-16 h-16 relative z-10">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="50" fill="#FFEDD5"/>
+                            <path d="M25 45L30 80H70L75 45H25Z" fill="#F97316"/>
+                            <path d="M35 45V35C35 26.7157 41.7157 20 50 20C58.2843 20 65 26.7157 65 35V45" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M35 45L40 70H60L65 45H35Z" fill="#FB923C"/>
+                            <circle cx="50" cy="60" r="8" fill="#FFF7ED"/>
+                        </svg>
+                    </div>
+                </div>
+                <div id="itinerary-day4" class="timeline-container"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Data Object
+        const tripData = {
+            targetDate: new Date('2026-06-10T00:00:00').getTime(),
+            travelTips: [
+                { icon: 'fa-wifi', title: '網路通訊', desc: '建議出發前開通原號漫遊，或購買 eSIM/實體網卡。多數飯店與購物中心皆有提供免費 Wi-Fi。' },
+                { icon: 'fa-yen-sign', title: '貨幣與支付', desc: '除準備充足日幣現金（拉麵機、鄉下小店、投幣停車場必備）外，建議將 Suica 綁定 Apple Pay，或攜帶高回饋信用卡 (JCB/Mastercard 在日本最通用)。' },
+                { icon: 'fa-plug', title: '電壓插座', desc: '日本電壓為 100V，插座與台灣完全相同（雙平腳 Type A），手機與相機充電器可直接使用，無需轉接頭。' }
+            ],
+            flights: [
+                {
+                    group: 'Stan組 (A車)', airline: '長榮航空 EVA Air', class: 'theme-eva',
+                    flightNoGo: 'BR112', dateGo: '2026/6/10', timeGoOut: '06:45', timeGoIn: '09:15',
+                    flightNoBack: 'BR185', dateBack: '2026/6/13', timeBackOut: '19:55', timeBackIn: '20:30'
+                },
+                {
+                    group: 'David組 (B車)', airline: '星宇航空 STARLUX', class: 'theme-starlux',
+                    flightNoGo: 'JX870', dateGo: '2026/6/10', timeGoOut: '12:00', timeGoIn: '14:40',
+                    flightNoBack: 'JX871', dateBack: '2026/6/13', timeBackOut: '15:50', timeBackIn: '16:25'
+                }
+            ],
+            accommodations: [
+                {
+                    title: '沖繩喜璃癒志海灘度假海洋Spa飯店', enTitle: 'Okinawa Kariyushi Beach Resort Ocean Spa',
+                    date: '6/10 - 6/13 (3晚)', rooms: '全體入住 (6大2小)',
+                    roomType: '🌊 海景豪華雙床房 (含陽台)',
+                    breakfast: '🥞 包含每日豐盛自助式早餐',
+                    image: 'images/resort_cover.png',
+                    mapLink: 'https://maps.app.goo.gl/kX31iYmQ4aZ6FhMGA',
+                    features: [
+                        '<span class="bg-blue-100 text-blue-700 px-2 py-1 rounded-md text-xs font-bold mr-1 mb-2 inline-block border border-blue-200"><i class="fa-solid fa-water"></i> 巨大戶外泳池</span>',
+                        '<span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md text-xs font-bold mr-1 mb-2 inline-block border border-emerald-200"><i class="fa-solid fa-umbrella-beach"></i> 專屬私人沙灘</span>',
+                        '<span class="bg-amber-100 text-amber-700 px-2 py-1 rounded-md text-xs font-bold mr-1 mb-2 inline-block border border-amber-200"><i class="fa-solid fa-hot-tub-person"></i> 海景露天風呂</span>',
+                        '<span class="bg-rose-100 text-rose-700 px-2 py-1 rounded-md text-xs font-bold mr-1 mb-2 inline-block border border-rose-200"><i class="fa-solid fa-store"></i> 附設便利商店</span>'
+                    ],
+                    desc: '這是一間被蔚藍海洋與翠綠森林環繞的大型海景度假村！擁有超豐富的兒童水上遊樂設施，晚上還能在露天風呂泡湯看星星，絕對是大人放鬆、小孩放電的完美度假天堂！'
+                }
+            ],
+            carRentals: [
+                {
+                    company: 'Universe 租車 (那霸空港店)', address: '沖縄県豊見城市伊良波518-1',
+                    note: '抵達後建議直接搭乘計程車前往，索取收據可報帳。<br><span class="text-rose-500 font-bold mt-2 inline-block"><i class="fa-solid fa-triangle-exclamation"></i> 未租借ETC，上高速公路請走「一般」車道抽券現金繳費。</span>',
+                    mapLink: 'https://maps.app.goo.gl/Jv95WkqWtVXxGfT67'
+                }
+            ],
+            itinerary: {
+                'day1': [
+                    { type: 'theme-eva', time: '06:45', title: 'Stan組出發', desc: '<span class="tag-tip"><i class="fa-solid fa-lightbulb"></i> 達人提示</span><br>搭乘 BR112 飛往沖繩！強烈建議在機上或出發前就先填妥 Visit Japan Web 並截圖 QR Code，下機過海關速度會快非常多！', locations: [{name: '桃園機場', query: '桃園國際機場'}] },
+                    { type: 'theme-eva', time: '09:15', title: 'Stan組入境 & 取車', desc: '抵達那霸機場！拿完行李後直接搭計程車前往 Universe 取車（記得索取收據可向租車公司報帳），免去等候租車接駁車的疲勞。', locations: [{name: 'Universe 租車', link: 'https://maps.app.goo.gl/Jv95WkqWtVXxGfT67'}] },
+                    { 
+                        type: 'theme-eva', time: '11:30', title: '南部/中部探險 (A車)', 
+                        desc: '<span class="tag-photo"><i class="fa-solid fa-camera"></i> 絕美打卡</span> <span class="tag-food"><i class="fa-solid fa-utensils"></i> 必吃美食</span><br><br>順利取車，開啟自由探險！<br><br>🍜 <b>暖暮拉麵 (那覇牧志店)</b>：九州拉麵總選舉第一名的超人氣排隊名店！濃郁的豚骨湯頭搭配特製的細麵，讓人一口接一口停不下來。抵達沖繩的第一餐，就用這碗熱騰騰的美味拉麵來開啟序幕吧！建議做好稍微排隊的心理準備喔！<br><br>🎡 <b>美國村 (American Village)</b>：由美軍基地遺址改建的美國村，完美重現了加州海濱的熱情與美式復古風情。白天可以穿梭在色彩繽紛的 Depot Island 建築群中尋找特色塗鴉，黃昏時分則強烈推薦沿著日落海岸步道散步，欣賞被染成金黃色的無敵海景。絕對要品嚐沖繩限定的 <b>A&W 漢堡</b>，飯後再來一支知名的 <b>Blue Seal 冰淇淋</b>，享受完美的午後時光。', 
+                        image: 'american_village_1778981415172.png', locations: [{name: '暖暮拉麵', query: '暖暮拉麵 那覇牧志店'}, {name: '美國村', query: '美國村'}]
+                    },
+                    { type: 'theme-starlux', time: '12:00', title: 'David組出發', desc: '搭乘星宇 JX870 開啟完美旅程！', locations: [{name: '桃園機場', query: '桃園國際機場'}] },
+                    { type: 'theme-starlux', time: '14:40', title: 'David組抵達那霸', desc: '通關後搭計程車至 Universe 租車，順利取車後直奔高速公路，準備與A車會合。', locations: [{name: 'Universe 租車', link: 'https://maps.app.goo.gl/Jv95WkqWtVXxGfT67'}] },
+                    { 
+                        type: 'theme-shared', time: '16:30', title: '全體抵達飯店 Check-in', 
+                        desc: '兩組終於會合！入住位於恩納村的豪華海景飯店「Okinawa Kariyushi Beach Resort Ocean Spa」。這是一間被蔚藍海洋與翠綠森林環繞的大型度假村。放下行李，推開房間陽台就能感受到徐徐海風，徹底洗滌搭機與開車的疲憊，為接下來的假期充飽電。', 
+                        image: 'okinawa_resort_1778981428192.png', locations: [{name: 'Kariyushi 飯店', query: 'Okinawa Kariyushi Beach Resort Ocean Spa'}]
+                    },
+                    { type: 'theme-shared', time: '18:00', title: '恩納村周邊晚餐', desc: '<span class="tag-food"><i class="fa-solid fa-utensils"></i> 在地美食</span><br>全體會合的第一頓晚餐！推薦可以吃溫暖的沖繩麵，或是直接前往附近的恩納 Sunset Mall (琉球亭等居酒屋) 尋找各式道地美食，來杯 Orion 啤酒享受悠閒夜晚。', locations: [{name: '恩納村', query: '恩納村'}] }
+                ],
+                'day2': [
+                    { 
+                        type: 'theme-shared', time: '09:00', title: '飯店玩水時間 🏖️', 
+                        desc: '<span class="tag-rain"><i class="fa-solid fa-umbrella"></i> 雨天備案：可改去飯店室內溫水 SPA 或恩納村的手作玻璃體驗</span><br><br>早晨換上泳裝，盡情享受飯店的頂級設施！<br><br>🏊 <b>多樣化泳池</b>：大型戶外景觀泳池與室內溫水 Spa，讓小朋友盡情放電。<br>🌴 <b>私人沙灘區</b>：大人則可以搭乘接駁車到專屬私人沙灘「Kariyushi Beach」，躺在沙灘椅上慵懶曬太陽，或體驗透明獨木舟等水上活動，感受濃濃的南國度假風情。',
+                        locations: [{name: 'Kariyushi 飯店', query: 'Okinawa Kariyushi Beach Resort Ocean Spa'}]
+                    },
+                    { type: 'theme-shared', time: '12:30', title: '恩納村午餐', desc: '<span class="tag-food"><i class="fa-solid fa-utensils"></i> 必吃美食</span><br>玩水後肚子餓了！強力推薦前往知名的「中城拉麵 (Nakamura Soba)」品嚐特色海菜沖繩麵，Q彈麵條搭配清甜湯頭絕佳，建議避開尖峰時段以免排隊太久。', locations: [{name: '中城拉麵', query: 'Nakamura Soba'}] },
+                    { 
+                        type: 'theme-shared', time: '14:00', title: '琉球村', 
+                        image: 'ryukyu_village.png',
+                        desc: '<span class="tag-photo"><i class="fa-solid fa-camera"></i> 文化體驗</span><br><br>🏯 一座完美保存並重現了沖繩傳統文化的古民家聚落。走進園區，彷彿穿越時空回到百年前的琉球王國。您可以穿梭在擁有百年歷史的紅瓦古厝間，體驗穿著華麗的琉球傳統服飾拍照留念，或是親手彩繪一隻專屬的避邪風獅爺 (Shisa)。此外，每天定時上演的「Eisa 太鼓舞」遊行更是不可錯過，強烈的節奏與充滿活力的舞蹈保證讓您熱血沸騰。', 
+                        locations: [{name: '琉球村', query: '琉球村'}]
+                    },
+                    { 
+                        type: 'theme-shared', time: '16:00', title: '萬座毛', 
+                        image: 'manzamo.png',
+                        desc: '<span class="tag-photo"><i class="fa-solid fa-camera"></i> 絕美打卡</span><br><br>🌊 沖繩西海岸最具代表性的自然奇景！「萬座毛」意指「能容納萬人坐下的寬廣大草坪」。這座形似「大象鼻子」的巨大隆起珊瑚礁斷崖，傲然矗立在東海之濱。站在崖邊的步道上，您可以俯瞰清澈見底的漸層湛藍海水，海浪拍打在礁石上激起陣陣白色浪花，遼闊無際的視野與壯麗的海岸線，絕對是來沖繩必拍的經典畫面。', 
+                        locations: [{name: '萬座毛', query: '萬座毛'}]
+                    },
+                    { 
+                        type: 'theme-shared', time: '17:30', title: '🥩 晚餐：琉球の牛 (恩納別館)', 
+                        image: 'wagyu.png',
+                        desc: '<span class="tag-food"><i class="fa-solid fa-utensils"></i> 頂級美食</span> <span class="tag-tip"><i class="fa-solid fa-lightbulb"></i> 已預約</span><br><br>今晚的重頭戲是沖繩最頂級的「和牛燒肉」！精選頂級黑毛和牛，豐富的油花在烤網上滋滋作響，入口即化的極致美味絕對讓人難忘。<br>預約人：CHEN, WEI-CHIH<br><div class="mt-3 p-3 bg-slate-100 rounded-xl flex items-center justify-between border border-slate-200"><div class="text-xs text-slate-500">預約代碼<br><strong class="text-lg font-en text-slate-800 tracking-wider">CPM2X2</strong></div><button id="btn-copy" onclick="copyCode(\'CPM2X2\', this)" class="bg-white border border-slate-300 shadow-sm px-3 py-1.5 rounded-lg text-sm font-bold text-slate-700 active:bg-slate-50 transition-colors"><i class="fa-regular fa-copy"></i> 複製</button></div><p class="text-rose-500 text-xs font-bold mt-2">⚠️ 導航請確認為「恩納別館」，勿走主館。</p>', 
+                        locations: [{name: '恩納別館', query: '琉球の牛 恩納別館'}]
+                    }
+                ],
+                'day3': [
+                    { type: 'theme-shared', time: '09:30', title: '開車北上', desc: '吃完豐盛早餐後驅車前往沖繩北部。沿途行駛在絕美的 58 號海岸公路上，一邊聽音樂一邊欣賞閃閃發光的海景。', locations: [{name: '國道58號', query: '沖繩 國道58號'}] },
+                    { 
+                        type: 'theme-shared', time: '10:30', title: '沖繩美麗海水族館 🐬', 
+                        desc: '<span class="tag-tip"><i class="fa-solid fa-lightbulb"></i> 達人提示：記得先確認海豚劇場表演時刻表</span><br><br>沖繩必訪的重量級國際景點！<br><br>🐋 <b>黑潮之海</b>：館內最具震撼力的明星設施！這座名列世界前茅的巨大水槽，完美重現了黑潮海洋生態。您可以在此近距離仰望身長超過 8 公尺的超巨大鯨鯊，以及成群優雅飛舞的鬼蝠魟在頭頂悠遊，畫面如夢似幻，絕對令人屏息。<br>🐬 <b>海豚劇場 (Okichan)</b>：位於戶外，以碧海藍天與伊江島為背景的免費表演！聰明活潑的海豚與訓練師將展現絕佳默契，帶來精彩的跳躍與互動演出，現場充滿歡笑。<br>🐢 <b>海龜與海牛館</b>：走出本館來到戶外區，可以近距離觀賞在水中優雅滑行的大型海龜，以及吃著高麗菜、圓滾滾超療癒的海牛，是非常適合全家大小放慢腳步觀賞的區域。', 
+                        image: 'churaumi_aquarium_1778981447157.png', locations: [{name: '美麗海水族館', query: '沖繩美麗海水族館'}]
+                    },
+                    { type: 'theme-shared', time: '13:30', title: '周邊午餐', desc: '<span class="tag-food"><i class="fa-solid fa-utensils"></i> 百年老店</span><br>逛完水族館後，推薦前往古色古香的「岸本食堂 (本部町)」品嚐傳承百年的手工沖繩麵與炊飯。', locations: [{name: '岸本食堂', query: '岸本食堂'}] },
+                    { 
+                        type: 'theme-shared', time: '15:30', title: '古宇利島 🏝️', 
+                        desc: '<span class="tag-photo"><i class="fa-solid fa-camera"></i> 絕美打卡</span><br><br>開車駛過全長約 2 公里、猶如直通天際的「古宇利大橋」，登上海水清澈透明、擁有「神之島」美稱的古宇利島。<br><br>🐚 <b>古宇利海洋塔</b>：位於海拔 82 公尺的制高點，抵達後會先搭乘充滿度假風情的無人自動駕駛車緩緩上山，沿途欣賞熱帶植物。登塔後，能夠 360 度俯瞰無死角的絕美漸層「琉球藍」海景與古宇利大橋全貌，美得令人窒息。<br>❤️ <b>心型岩 (Heart Rock)</b>：位於島北部的 Ti-nu 海灘，海面上矗立著兩塊天然形成的礁岩，重疊看去宛如一顆愛心。這裡是偶像團體嵐 (Arashi) 拍攝廣告的爆紅聖地，也是非常受歡迎的戀愛能量景點。<br>🦐 <b>蝦蝦飯與沙灘</b>：來到島上，千萬別錯過超人氣的「KOURI SHRIMP」蒜香奶油蝦蝦飯！香氣四溢的蒜香蝦搭配白飯，是古宇利島的經典滋味。飽餐一頓後，可以到橋下的古宇利海灘踩踏潔白細沙與清澈海水，享受悠閒的夏日微風。', 
+                        image: 'kouri_island_1778981461723.png', locations: [{name: '古宇利島', query: '古宇利島'}, {name: '海洋塔', query: '古宇利海洋塔'}]
+                    },
+                    { 
+                        type: 'theme-shared', time: '18:30', title: '🍲 晚餐：阿古豬涮涮鍋', 
+                        desc: '<span class="tag-food"><i class="fa-solid fa-utensils"></i> 必吃美食</span><br>來到沖繩一定要吃名物「阿古豬 (Agu豬)」！這種當地特有的夢幻黑豬肉，肉質極度鮮甜且無腥味，油花豐富卻不膩口。強烈建議搭配清爽的高湯涮涮鍋，搭配新鮮蔬菜，最能吃出食材頂級的原味與甘甜！', 
+                        locations: [{name: '名護市', query: '名護市'}]
+                    }
+                ],
+                'day4': [
+                    { type: 'theme-shared', time: '10:00', title: '飯店退房 & 南下', desc: '依依不捨地辦理退房手續，確認護照與重要物品有無遺漏，整理好豐富的回憶與戰利品，驅車朝南部那霸機場的方向前進。', locations: [{name: '那霸機場', query: '那霸機場'}] },
+                    { 
+                        type: 'theme-shared', time: '11:00', title: '瀨長島 / iias 購物中心', 
+                        image: 'senagajima.png',
+                        desc: '<span class="tag-photo"><i class="fa-solid fa-camera"></i> 絕美打卡</span> <span class="tag-tip"><i class="fa-solid fa-lightbulb"></i> 達人提示：鬆餅需提早候位</span><br><br>把握最後的觀光與採買時光！<br><br>🏝️ <b>瀨長島 (Umikaji Terrace)</b>：擁有「沖繩小希臘」的美稱！這裡充滿了純白色的階梯式建築群，依山傍海的設計充滿地中海風情，無論在哪個角落隨手一拍都是完美的網美照！島上匯集了數十家特色小店與餐廳。強烈推薦找間海景咖啡廳，品嚐入口即化、超級人氣的「幸福鬆餅」（建議提早預約或開門前排隊）。此外，由於緊鄰那霸機場，您還可以一邊喝咖啡，一邊近距離觀看飛機震撼起降的畫面，是絕佳的放鬆聖地。<br>🛍️ <b>iias 沖繩豐崎</b>：位於南部的超大型現代化購物中心！這裡品牌齊全、動線寬敞舒適，還附設了結合最新科技的 DMM Kariyushi 水族館。非常適合在前往機場前，進行最後的免稅大採購與伴手禮補齊，為旅程畫下完美句點！', 
+                        locations: [{name: '瀨長島', query: '瀨長島 Umikaji Terrace'}, {name: 'iias 豐崎', query: 'iias 沖繩豐崎'}]
+                    },
+                    { type: 'theme-starlux', time: '12:50', title: 'David組還車 & 返台 ✈️', desc: '抵達 Universe 還車（免加滿油即可還車），搭接駁車至機場，搭乘 JX871 平安返台。', locations: [{name: 'Universe 租車', link: 'https://maps.app.goo.gl/Jv95WkqWtVXxGfT67'}] },
+                    { 
+                        type: 'theme-eva', time: '12:50', title: 'Stan組最後血拚 🛍️', 
+                        desc: '<span class="tag-tip"><i class="fa-solid fa-bag-shopping"></i> 購物天堂</span><br>A組可轉戰機場旁邊的「Ashibinaa Outlet」作最後衝刺！這是沖繩最大的暢貨中心，採用希臘風情建築設計，涵蓋眾多國際精品、運動品牌與日系服飾。這裡是把行李箱徹底塞滿、享受尋寶樂趣的最後機會！', 
+                        locations: [{name: 'Ashibinaa Outlet', query: 'Ashibinaa Outlet'}]
+                    },
+                    { type: 'theme-eva', time: '16:55', title: 'Stan組還車 & 返台 ✈️', desc: '抵達 Universe 還車（免加滿油即可還車），搭接駁車至機場，搭乘 BR185 滿載而歸。', locations: [{name: 'Universe 租車', link: 'https://maps.app.goo.gl/Jv95WkqWtVXxGfT67'}] }
+                ]
+            }
+        };
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = tripData.targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById('countdown').innerHTML = "旅程進行中 🌴";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById('countdown').innerHTML = `<span class="text-3xl">${days}</span><span class="text-sm font-normal mr-2">D</span><span class="text-3xl">${hours}</span><span class="text-sm font-normal">H</span>`;
+        }
+
+        function renderTravelTips() {
+            let html = '<div class="flex items-center gap-2 mb-4 mt-6"><div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-lightbulb text-slate-600"></i></div><h3 class="font-bold text-lg">實用行前貼士</h3></div>';
+            html += '<div class="grid grid-cols-1 gap-3 mb-6">';
+            
+            tripData.travelTips.forEach((tip, idx) => {
+                html += `
+                <div class="p-4 rounded-xl bg-white border border-slate-100 shadow-sm animate-up flex gap-4 items-start" style="animation-delay: ${0.4 + (idx * 0.1)}s">
+                    <div class="w-10 h-10 shrink-0 rounded-full bg-indigo-50 text-indigo-500 flex items-center justify-center text-lg">
+                        <i class="fa-solid ${tip.icon}"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-800 text-sm mb-1">${tip.title}</h4>
+                        <p class="text-xs text-slate-500 leading-relaxed">${tip.desc}</p>
+                    </div>
+                </div>`;
+            });
+            html += '</div>';
+            document.getElementById('travel-tips-container').innerHTML = html;
+        }
+
+        function renderFlights() {
+            let html = '<div class="flex items-center gap-2 mb-4 mt-6"><div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-plane-up text-slate-600"></i></div><h3 class="font-bold text-lg">航班資訊</h3></div>';
+            
+            tripData.flights.forEach((flight, idx) => {
+                html += `
+                <div class="bento-card ${flight.class} p-0 overflow-hidden animate-up" style="animation-delay: ${0.5 + (idx * 0.1)}s">
+                    <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/50 flex justify-between items-center">
+                        <span class="font-bold text-slate-800">${flight.airline}</span>
+                        <span class="flight-badge px-3 py-1 rounded-full text-xs font-bold">${flight.group}</span>
+                    </div>
+                    <div class="p-5">
+                        <div class="mb-5">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-bold tracking-wider mb-1">DEPARTURE</p>
+                                    <h2 class="font-en text-3xl font-black text-slate-800 leading-none">TPE</h2>
+                                </div>
+                                <div class="text-center flight-path">
+                                    <i class="fa-solid fa-plane"></i>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] text-slate-400 font-bold tracking-wider mb-1">ARRIVAL</p>
+                                    <h2 class="font-en text-3xl font-black text-slate-800 leading-none">OKA</h2>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-sm font-bold text-slate-600 font-en">
+                                <span>${flight.dateGo} &nbsp;${flight.timeGoOut}</span>
+                                <span>${flight.timeGoIn}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2 font-en">Flight No. <span class="text-slate-700 font-bold">${flight.flightNoGo}</span></p>
+                        </div>
+                        
+                        <div class="border-t border-dashed border-slate-300 pt-5">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <p class="text-[10px] text-slate-400 font-bold tracking-wider mb-1">RETURN</p>
+                                    <h2 class="font-en text-3xl font-black text-slate-800 leading-none">OKA</h2>
+                                </div>
+                                <div class="text-center flight-path">
+                                    <i class="fa-solid fa-plane" style="transform: scaleX(-1);"></i>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-[10px] text-slate-400 font-bold tracking-wider mb-1">ARRIVAL</p>
+                                    <h2 class="font-en text-3xl font-black text-slate-800 leading-none">TPE</h2>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-sm font-bold text-slate-600 font-en">
+                                <span>${flight.dateBack} &nbsp;${flight.timeBackOut}</span>
+                                <span>${flight.timeBackIn}</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-2 font-en">Flight No. <span class="text-slate-700 font-bold">${flight.flightNoBack}</span></p>
+                        </div>
+                    </div>
+                </div>`;
+            });
+            document.getElementById('flights-container').innerHTML = html;
+        }
+
+        function renderAccommodations() {
+            let html = '<div class="flex items-center gap-2 mb-4 mt-6"><div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-bed text-slate-600"></i></div><h3 class="font-bold text-lg">住宿資訊</h3></div>';
+            tripData.accommodations.forEach((hotel, idx) => {
+                html += `
+                <div class="bento-card animate-up" style="animation-delay: ${0.7 + (idx * 0.1)}s">
+                    ${hotel.image ? `<div class="w-[calc(100%+3rem)] h-48 bg-slate-200 relative -mt-6 -mx-6 mb-5"><img src="${hotel.image}" class="w-full h-full object-cover rounded-t-[2rem]" alt="${hotel.title}"></div>` : ''}
+                    <h3 class="font-bold text-lg leading-tight mb-1">${hotel.title}</h3>
+                    <p class="font-en text-xs text-slate-400 mb-4">${hotel.enTitle}</p>
+                    
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <div class="flex-1 min-w-[45%] bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold mb-1">入住時間</p>
+                            <p class="font-bold text-sm text-slate-700">${hotel.date}</p>
+                        </div>
+                        <div class="flex-1 min-w-[45%] bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-[10px] text-slate-400 font-bold mb-1">房客</p>
+                            <p class="font-bold text-sm text-slate-700">${hotel.rooms}</p>
+                        </div>
+                        <div class="w-full bg-slate-50 p-3 rounded-xl border border-slate-100 space-y-1">
+                            <p class="font-bold text-sm text-slate-700">${hotel.roomType}</p>
+                            <p class="font-bold text-sm text-slate-700">${hotel.breakfast}</p>
+                        </div>
+                    </div>
+                    
+                    <p class="text-sm text-slate-600 leading-relaxed font-bold mb-4 bg-orange-50/50 p-3 rounded-xl border border-orange-100">${hotel.desc}</p>
+                    
+                    <div class="mb-5">
+                        ${hotel.features.join('')}
+                    </div>
+                    
+                    <button class="action-btn action-btn-outline w-full justify-center" onclick="window.open('${hotel.mapLink}')">
+                        <i class="fa-solid fa-map-location-dot"></i> 查看地圖位置
+                    </button>
+                </div>`;
+            });
+            document.getElementById('accommodations-container').innerHTML = html;
+        }
+
+        function renderCarRentals() {
+            let html = '<div class="flex items-center gap-2 mb-4 mt-6"><div class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i class="fa-solid fa-car text-slate-600"></i></div><h3 class="font-bold text-lg">租車與自駕資訊</h3></div>';
+            
+            // 租車公司資訊
+            tripData.carRentals.forEach((rental, idx) => {
+                html += `
+                <div class="bento-card animate-up" style="animation-delay: ${0.8 + (idx * 0.1)}s">
+                    <h3 class="font-bold text-lg mb-1">${rental.company}</h3>
+                    <p class="text-sm text-slate-500 mb-4"><i class="fa-solid fa-location-dot mr-1"></i> ${rental.address}</p>
+                    <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100 mb-4 text-sm text-slate-700 leading-relaxed">
+                        ${rental.note}
+                    </div>
+                    <button class="action-btn action-btn-outline" onclick="window.open('${rental.mapLink}')">
+                        <i class="fa-solid fa-diamond-turn-right"></i> 開啟導航
+                    </button>
+                </div>`;
+            });
+
+            // 擴充：自駕重點深色卡片群組
+            html += `
+            <div class="mt-6 flex flex-col gap-4">
+                <!-- 二、 交通規則與駕駛習慣 -->
+                <div class="bento-card animate-up bg-slate-800 text-white border-none relative overflow-hidden" style="animation-delay: 0.9s;">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-5 border-b border-slate-700 pb-3">
+                            <div class="w-8 h-8 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                            </div>
+                            <h3 class="font-bold text-lg">二、 交通規則與駕駛習慣</h3>
+                        </div>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-rose-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-arrow-left-long"></i> 靠左行駛（右駕）</h4>
+                                <p class="text-slate-300 leading-relaxed">日本是右駕國家，與台灣完全相反。方向燈在右手邊、雨刷在左手邊（台灣駕駛剛上路常會不小心把方向燈打成雨刷）。口訣：「左轉拐小彎，右轉拐大彎」。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sky-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-person-walking"></i> 絕對禮讓行人</h4>
+                                <p class="text-slate-300 leading-relaxed">在無號誌的斑馬線或路口轉彎時，只要有行人要過馬路，車輛必須完全停止，等行人通過後才能行駛。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-traffic-light"></i> 紅燈絕對不可轉彎</h4>
+                                <p class="text-slate-300 leading-relaxed">日本沒有紅燈右轉（或左轉）的規定。遇到紅燈必須完全停下，除非有「綠色箭頭」號誌亮起，才能朝箭頭方向行駛。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-rose-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-hand"></i> 「止まれ」（暫停）標誌</h4>
+                                <p class="text-slate-300 leading-relaxed">看到倒三角形的紅色「止まれ」標誌或是經過鐵路平交道時，一定要「<span class="text-white font-bold underline decoration-rose-500">完全煞停 3 秒鐘</span>」，左右確認無車後才能再開，否則會被視為違規並處以高額罰款。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-violet-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-mobile-screen"></i> 嚴禁酒駕與滑手機</h4>
+                                <p class="text-slate-300 leading-relaxed">日本對酒駕是零容忍，同車乘客也會連帶受罰。行車期間即使只是手持手機觀看也是違法的，若要設定導航請務必先停車。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-child-reaching"></i> 兒童安全座椅</h4>
+                                <p class="text-slate-300 leading-relaxed">日本法律規定 6 歲以下兒童<span class="text-white font-bold">必須使用兒童安全座椅</span>，預約租車時務必一併租借。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 三、 沖繩特有的道路狀況 -->
+                <div class="bento-card animate-up bg-slate-800 text-white border-none relative overflow-hidden" style="animation-delay: 1.0s;">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-5 border-b border-slate-700 pb-3">
+                            <div class="w-8 h-8 rounded-full bg-sky-500/20 flex items-center justify-center text-sky-400">
+                                <i class="fa-solid fa-cloud-rain"></i>
+                            </div>
+                            <h3 class="font-bold text-lg">三、 沖繩特有的道路狀況</h3>
+                        </div>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-sky-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-droplet"></i> 路面容易打滑（雨天特別危險）</h4>
+                                <p class="text-slate-300 leading-relaxed">沖繩的柏油路面因為含有當地的珊瑚礁石灰岩成分，只要一下雨就會變得非常濕滑，千萬不要急煞或開快車。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-gauge-high"></i> 高速公路速限較低</h4>
+                                <p class="text-slate-300 leading-relaxed">日本本土高速公路速限通常為100km/h，但沖繩的高速公路最高速限僅為 <span class="text-white font-bold">80km/h</span>，一般道路則多為 40-60km/h，請勿超速。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-bus"></i> 注意「巴士專用道」管制</h4>
+                                <p class="text-slate-300 leading-relaxed">那霸市區（如國道58號線、國際通）在平日的上下班尖峰時間（07:30-09:00、17:30-19:00）最外側車道會改為巴士專用道。誤闖會被開罰，這段時間請避開最左側塗有綠色標線的車道。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-rose-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-street-view"></i> 國際通週日封街（步行者天國）</h4>
+                                <p class="text-slate-300 leading-relaxed">每逢星期日 12:00～18:00，那霸市最熱鬧的「國際通」全面禁止一般車輛通行。若週日要去國際通，請將車輛停在周邊外圍的停車場。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 四、 租車與保險建議 -->
+                <div class="bento-card animate-up bg-slate-800 text-white border-none relative overflow-hidden" style="animation-delay: 1.1s;">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-5 border-b border-slate-700 pb-3">
+                            <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="font-bold text-lg">四、 租車與保險建議</h3>
+                        </div>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-file-contract"></i> 保險強烈建議「保到滿」</h4>
+                                <p class="text-slate-300 leading-relaxed">出國人生地不熟，強烈建議購買最高級別的全險（包含 CDW 免責補償險與 NOC 營業損失賠償）。只要發生擦撞，即使是自己去刮到牆壁，有了這兩個保險幾乎都不用自掏腰包賠償。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-rose-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-phone-volume"></i> 發生事故「無論多小都要報警」</h4>
+                                <p class="text-slate-300 leading-relaxed">就算只是輕微擦到保險桿、甚至自己刮到樹枝，都必須馬上打 110 報警並通知租車公司。如果沒有報警取得「事故證明」，保險公司是<span class="text-white font-bold underline decoration-rose-500">絕對不會理賠的</span>。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-gas-pump"></i> 本次專案享免加滿油還車</h4>
+                                <p class="text-slate-300 leading-relaxed">本次專屬行程享有「<span class="text-white font-bold">免加滿油還車</span>」的特別福利，還車時不需要四處尋找加油站！若旅途中油量不足需要自行加油，請尋找紅色油槍的「一般汽油 / レギュラー (Regular)」添加即可。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 五、 導航與停車 -->
+                <div class="bento-card animate-up bg-slate-800 text-white border-none relative overflow-hidden" style="animation-delay: 1.2s;">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 mb-5 border-b border-slate-700 pb-3">
+                            <div class="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <h3 class="font-bold text-lg">五、 導航與停車</h3>
+                        </div>
+                        <div class="space-y-4 text-sm">
+                            <div>
+                                <h4 class="font-bold text-sky-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-location-crosshairs"></i> 使用 MapCode 或電話號碼導航</h4>
+                                <p class="text-slate-300 leading-relaxed">日本車載導航系統非常精準，不需要輸入繁瑣的日文地址，只要輸入目的地的「電話號碼」或「MapCode（地圖代碼）」即可輕鬆導航。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-square-parking"></i> 停車場繳費機制</h4>
+                                <p class="text-slate-300 leading-relaxed">日本市區沒有免費路邊停車，違停罰單非常貴（通常15,000日圓起跳）。沖繩很多停車場是「擋板式」，停進去幾分鐘後車底擋板會升起。取車時要到繳費機輸入「車位號碼」並繳費，確認擋板降下後再將車開出。</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-emerald-400 flex items-center gap-1.5 mb-1"><i class="fa-solid fa-credit-card"></i> 高速公路收費（ETC）</h4>
+                                <p class="text-slate-300 leading-relaxed">如果租車有附 ETC 卡，可以直接開過「ETC」專用車道；如果沒有租借 ETC 卡，請走綠色標示的「一般」車道，上交流道時抽票卡，下交流道時將票卡交給收費員並支付現金或刷卡。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+
+            document.getElementById('car-rental-container').innerHTML = html;
+        }
+
+        function renderItinerary(dayKey, containerId) {
+            const container = document.getElementById(containerId);
+            const data = tripData.itinerary[dayKey];
+            if (!data) return;
+
+            let html = '';
+            data.forEach((item, idx) => {
+                let mapBtnsHtml = '';
+                if (item.locations && item.locations.length > 0) {
+                    mapBtnsHtml = '<div class="flex flex-wrap gap-2 mt-4">';
+                    item.locations.forEach(loc => {
+                        const url = loc.link ? loc.link : ('https://maps.google.com/?q=' + encodeURIComponent(loc.query));
+                        mapBtnsHtml += `
+                        <button onclick="window.open('${url}')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors">
+                            <i class="fa-solid fa-location-arrow text-slate-500"></i> 導航: ${loc.name}
+                        </button>`;
+                    });
+                    mapBtnsHtml += '</div>';
+                }
+
+                let imgHtml = '';
+                if (item.image) {
+                    imgHtml = `<img src="images/${item.image}" alt="${item.title}" class="w-full h-48 object-cover border-b border-slate-100" loading="lazy" />`;
+                }
+
+                html += `
+                <div class="timeline-item ${item.type} animate-up" style="animation-delay: ${idx * 0.1}s">
+                    <div class="timeline-dot"></div>
+                    <div class="bg-white/70 backdrop-blur-md rounded-2xl shadow-sm border border-white/50 ml-2 overflow-hidden">
+                        ${imgHtml}
+                        <div class="p-4">
+                            <div class="time-tag"><i class="fa-regular fa-clock mr-1.5"></i>${item.time}</div>
+                            <h4 class="font-bold text-lg text-slate-800 mb-2">${item.title}</h4>
+                            <p class="text-sm text-slate-600 leading-relaxed">${item.desc}</p>
+                            ${mapBtnsHtml}
+                        </div>
+                    </div>
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function copyCode(text, btn) {
+            const originalHtml = btn.innerHTML;
+            navigator.clipboard.writeText(text).then(() => {
+                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i> <span class="text-emerald-600">已複製</span>';
+                btn.classList.add('border-emerald-200', 'bg-emerald-50');
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.classList.remove('border-emerald-200', 'bg-emerald-50');
+                }, 2000);
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+                btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600"></i>';
+                setTimeout(() => btn.innerHTML = originalHtml, 2000);
+            });
+        }
+
+        function initTabs() {
+            const btns = document.querySelectorAll('.tab-btn');
+            const panes = document.querySelectorAll('.tab-pane');
+            
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active', 'bg-slate-800', 'text-white'));
+                    panes.forEach(p => p.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    const target = document.getElementById(btn.dataset.tab);
+                    target.classList.add('active');
+                    
+                    const animatedEls = target.querySelectorAll('.animate-up');
+                    animatedEls.forEach(el => {
+                        el.style.animation = 'none';
+                        el.offsetHeight; 
+                        el.style.animation = null; 
+                    });
+                    
+                    if(window.scrollY > 150) {
+                        window.scrollTo({top: 250, behavior: 'smooth'});
+                    } else {
+                        window.scrollTo({top: 0, behavior: 'smooth'});
+                    }
+                });
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTabs();
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+            
+            renderTravelTips();
+            renderFlights();
+            renderAccommodations();
+            renderCarRentals();
+            
+            renderItinerary('day1', 'itinerary-day1');
+            renderItinerary('day2', 'itinerary-day2');
+            renderItinerary('day3', 'itinerary-day3');
+            renderItinerary('day4', 'itinerary-day4');
+        });
+    </script>
+</body>
+</html>
